@@ -1,0 +1,9 @@
+{
+  "outcomes": [
+    {
+      "id": "greeting_sent",
+      "label": "Greeting sent",
+      "counts_toward_baseline": true
+    }
+  ]
+}

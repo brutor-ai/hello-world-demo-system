@@ -1,0 +1,17 @@
+# Secrets: never commit. The agent reads BRUTOR_API_KEY from the environment.
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.python-version
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
