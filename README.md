@@ -39,7 +39,11 @@ outcome declared in the AI System's contract, it counts toward the baseline.
 4. **Add the model**: grant it `gpt-5.2`.
 5. **Declare the outcome**: on the Contract tab, add the outcome in
    [`outcomes.json`](outcomes.json) (`greeting_sent`, counts toward the
-   baseline) and save.
+   baseline) and save. Every new AI System starts with two starter outcomes,
+   `task_completed` (counts toward the baseline) and `nothing_to_do` (does
+   not). You can keep them or remove them before minting. Hello World only
+   ever reports `greeting_sent`, so they are never used. Each outcome must set
+   `counts_toward_baseline` to true or false: there is no default.
 6. **Mint, approve and promote the contract.** Mint it as `admin`, then sign in
    as the second administrator to approve and promote it. Runs made before the
    contract is active are recorded with an undeclared outcome and do not count
