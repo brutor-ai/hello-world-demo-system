@@ -20,23 +20,53 @@ outcome declared in the AI System's contract, it counts toward the baseline.
 
 - Brutor Agent Control Community running locally (Core Gateway on
   `http://localhost:8100`, Admin Console on `http://localhost:3002`).
-- An OpenAI provider key stored on the `gpt-5.2` model in the Admin Console.
-  The agent never sees it: it authenticates to the gateway with a Brutor key.
+- An OpenAI API key, for the `gpt-5.2` model.
 - Python 3.10 or later.
 
 ## Set up the AI System (Admin Console)
 
-1. **Create the AI System**: a resource group of type AI System, kind *agent*,
+1. **Give the model its provider key.** Store your OpenAI API key on the
+   `gpt-5.2` model, then use **Test Connection** and check that the model shows
+   as healthy. The agent never sees this key: it authenticates to the gateway
+   with a Brutor key (step 7).
+2. **Create a second administrator** under Admin Users, for example
+   `approver` with the role *Tenant Admin* (it holds
+   `ai_system_contract:approve`). Choose its password yourself. The admin who
+   mints a contract version cannot approve or promote it, so with only the
+   `admin` account you cannot activate one.
+3. **Create the AI System**: a resource group of type AI System, kind *agent*,
    for example "Hello World Agent".
-2. **Add the model**: grant it `gpt-5.2`.
-3. **Declare the outcome**: on the Contract tab, add the outcome in
+4. **Add the model**: grant it `gpt-5.2`.
+5. **Declare the outcome**: on the Contract tab, add the outcome in
    [`outcomes.json`](outcomes.json) (`greeting_sent`, counts toward the
    baseline) and save.
-4. **Mint, approve and promote the contract.** The admin who mints a version
-   cannot approve it: a second admin approves and promotes it. Runs made before
-   the contract is active are recorded with an undeclared outcome and do not
-   count toward the baseline, so do this before the first run.
-5. **Create an API key** for the AI System. It starts with `sk_brutor_api_`.
+6. **Mint, approve and promote the contract.** Mint it as `admin`, then sign in
+   as the second administrator to approve and promote it. Runs made before the
+   contract is active are recorded with an undeclared outcome and do not count
+   toward the baseline, so do this before the first run.
+7. **Create an API key** for the AI System. It starts with `sk_brutor_api_`.
+   Keys are not part of the contract (a contract never names credentials), so
+   creating one after the contract is promoted is fine.
+
+### About the AI System's lifecycle stage
+
+The contract and the AI System's lifecycle stage are two different things.
+Promoting the contract makes it the one that governs runs. The lifecycle stage
+(proposed → approved → active, on the Lifecycle tab) is a separate claim
+about whether the system is ready for production. Each move has its own gate.
+
+Hello World stays at **proposed**, and that is enough: the gateway serves its
+calls and its runs count toward the baseline at any stage. It cannot reach
+**active**, and it is not meant to. An AI System in production must use
+workload identity, not an API key. That is why the API key's Level column
+says *key* and warns that promotion will refuse it. "Promotion" in that warning
+means moving the AI System to *active*, not promoting the contract. For an
+agent that does reach production with workload identity (SPIFFE), see the
+[Brutor Demo System](https://github.com/brutor-ai/brutor-demo-system).
+
+You can name an owner and describe the intended use (Lifecycle tab, or the
+ownership fields) to clear the first gate. That is good practice, but
+Hello World does not need it.
 
 ## Run it
 
