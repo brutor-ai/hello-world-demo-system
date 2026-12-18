@@ -28,7 +28,7 @@ outcome declared in the AI System's contract, it counts toward the baseline.
 1. **Give the model its provider key.** Store your OpenAI API key on the
    `gpt-5.2` model, then use **Test Connection** and check that the model shows
    as healthy. The agent never sees this key: it authenticates to the gateway
-   with a Brutor key (step 7).
+   with a Brutor key (step 8).
 2. **Create a second administrator** under Admin Users, for example
    `approver` with the role *Tenant Admin* (it holds
    `ai_system_contract:approve`). Choose its password yourself. The admin who
@@ -41,14 +41,19 @@ outcome declared in the AI System's contract, it counts toward the baseline.
    [`outcomes.json`](outcomes.json) (`greeting_sent`, counts toward the
    baseline) and save. Every new AI System starts with two starter outcomes,
    `task_completed` (counts toward the baseline) and `nothing_to_do` (does
-   not). You can keep them or remove them before minting. Hello World only
-   ever reports `greeting_sent`, so they are never used. Each outcome must set
-   `counts_toward_baseline` to true or false: there is no default.
-6. **Mint, approve and promote the contract.** Mint it as `admin`, then sign in
+   not). Remove them before minting: Hello World only ever reports
+   `greeting_sent`, and the contract should declare only the outcomes the
+   agent can reach. Each outcome must set `counts_toward_baseline` to true or
+   false: there is no default.
+6. **Name the owner and the intended use** on the Lifecycle tab. An AI System
+   without an accountable owner and a stated purpose cannot leave the
+   *proposed* stage, and both are the first facts the compliance frameworks
+   ask for.
+7. **Mint, approve and promote the contract.** Mint it as `admin`, then sign in
    as the second administrator to approve and promote it. Runs made before the
    contract is active are recorded with an undeclared outcome and do not count
    toward the baseline, so do this before the first run.
-7. **Create an API key** for the AI System. It starts with `sk_brutor_api_`.
+8. **Create an API key** for the AI System. It starts with `sk_brutor_api_`.
    Keys are not part of the contract (a contract never names credentials), so
    creating one after the contract is promoted is fine.
 
@@ -67,10 +72,6 @@ says *key* and warns that promotion will refuse it. "Promotion" in that warning
 means moving the AI System to *active*, not promoting the contract. For an
 agent that does reach production with workload identity (SPIFFE), see the
 [Brutor Demo System](https://github.com/brutor-ai/brutor-demo-system).
-
-You can name an owner and describe the intended use (Lifecycle tab, or the
-ownership fields) to clear the first gate. That is good practice, but
-Hello World does not need it.
 
 ## Run it
 
