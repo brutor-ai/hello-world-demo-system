@@ -79,13 +79,32 @@ Promoting the contract makes it the one that governs runs. The lifecycle stage
 about whether the system is ready for production. Each move has its own gate.
 
 Hello World stays at **proposed**, and that is enough: the gateway serves its
-calls and its runs count toward the baseline at any stage. It cannot reach
-**active**, and it is not meant to. An AI System in production must use
-workload identity, not an API key. That is why the API key's Level column
+calls and its runs count toward the baseline at any stage. It is not meant to
+reach **active**. An AI System in production must use workload identity, not an
+API key. That is why the API key's Level column
 says *key* and warns that promotion will refuse it. "Promotion" in that warning
 means moving the AI System to *active*, not promoting the contract. For an
 agent that does reach production with workload identity (SPIFFE), see the
 [Brutor Demo System](https://github.com/brutor-ai/brutor-demo-system).
+
+**Why the workload identity requirement can show green.** Before the first
+run, the gate approved → active may tick *Machine callers authenticate with
+workload identity*. That says nothing about Hello World. The requirement
+checks three things, and before the first run each one passes because there is
+nothing to check yet:
+
+- the identity policy at *active* requires workload identity: true for every
+  system;
+- the installation offers a workload credential, and every agent identity of
+  the system can present one: Hello World has no agent identity;
+- no credential below workload called the system in the last 7 days: no call
+  has been made yet.
+
+After the agent's first call with its API key, the requirement turns red, and
+it stays red until 7 days after the key's last call, or until the key is
+revoked or expires. Do not move Hello World to *active* while the tick is green:
+the gate lets it through, and then the gateway refuses every call made with
+the API key.
 
 ## Run it
 
