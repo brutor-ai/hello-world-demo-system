@@ -25,37 +25,51 @@ outcome declared in the AI System's contract, it counts toward the baseline.
 
 ## Set up the AI System (Admin Console)
 
-1. **Give the model its provider key.** Store your OpenAI API key on the
-   `gpt-5.2` model, then use **Test Connection** and check that the model shows
-   as healthy. The agent never sees this key: it authenticates to the gateway
-   with a Brutor key (step 8).
-2. **Create a second administrator** under Admin Users, for example
-   `approver` with the role *Tenant Admin* (it holds
-   `ai_system_contract:approve`). Choose its password yourself. The admin who
-   mints a contract version cannot approve or promote it, so with only the
-   `admin` account you cannot activate one.
-3. **Create the AI System**: a resource group of type AI System, kind *agent*,
-   for example "Hello World Agent".
-4. **Add the model**: grant it `gpt-5.2`.
-5. **Declare the outcome**: on the Contract tab, add the outcome in
-   [`outcomes.json`](outcomes.json) (`greeting_sent`, counts toward the
-   baseline) and save. Every new AI System starts with two starter outcomes,
-   `task_completed` (counts toward the baseline) and `nothing_to_do` (does
-   not). Remove them before minting: Hello World only ever reports
-   `greeting_sent`, and the contract should declare only the outcomes the
-   agent can reach. Each outcome must set `counts_toward_baseline` to true or
-   false: there is no default.
-6. **Name the owner and the intended use** on the Lifecycle tab. An AI System
-   without an accountable owner and a stated purpose cannot leave the
-   *proposed* stage, and both are the first facts the compliance frameworks
-   ask for.
-7. **Mint, approve and promote the contract.** Mint it as `admin`, then sign in
-   as the second administrator to approve and promote it. Runs made before the
-   contract is active are recorded with an undeclared outcome and do not count
-   toward the baseline, so do this before the first run.
-8. **Create an API key** for the AI System. It starts with `sk_brutor_api_`.
-   Keys are not part of the contract (a contract never names credentials), so
-   creating one after the contract is promoted is fine.
+Each step starts with where to go in the Admin Console's navigation.
+
+1. **Give the model its provider key.** *AI Estate → Resources → AI Models →
+   Configuration*: in the `gpt-5.2` row, open the **⋮** (Actions) menu →
+   **Edit** → **API** tab, paste your OpenAI API key into **API Key** and click
+   **Save Model**. Then choose **Test Connection** in the same **⋮** menu (or
+   click **Check Now**) and check that the model shows as **Healthy**. The
+   agent never sees this key: it authenticates to the gateway with a Brutor
+   key (step 8).
+2. **Create a second administrator.** *Administration → Users → Admin Users →
+   Create Admin User*: for example `approver`, with the role *Tenant Admin*
+   (it holds `ai_system_contract:approve`). Choose its password yourself. The
+   admin who mints a contract version cannot approve or promote it, so with
+   only the `admin` account you cannot activate one.
+3. **Create the AI System.** *AI Estate → Resource Groups → New Group*: set
+   **Group Type** to *AI System* and **AI System Kind** to *Agent*, for
+   example "Hello World Agent". It then also appears under *AI Estate → AI
+   Systems*, where the Contract and Lifecycle tabs used below live.
+4. **Add the model.** *AI Estate → Resource Groups → Hello World Agent →
+   Resources → AI Models → Add Models*: choose `gpt-5.2`.
+5. **Declare the outcome.** *AI Estate → AI Systems → Hello World Agent →
+   Contract → Outcomes*: add the outcome in [`outcomes.json`](outcomes.json)
+   (`greeting_sent`, counts toward the baseline) and click **Save outcomes**.
+   Every new AI System starts with two starter outcomes, `task_completed`
+   (counts toward the baseline) and `nothing_to_do` (does not). Remove them
+   before minting: Hello World only ever reports `greeting_sent`, and the
+   contract should declare only the outcomes the agent can reach. Each outcome
+   must set `counts_toward_baseline` to true or false: there is no default.
+6. **Name the owner and the intended use.** *AI Estate → AI Systems → Hello
+   World Agent → Lifecycle*: click **Set owner** and **Describe intended use**.
+   An AI System without an accountable owner and a stated purpose cannot leave
+   the *proposed* stage, and both are the first facts the compliance
+   frameworks ask for.
+7. **Mint, approve and promote the contract.** *AI Estate → AI Systems → Hello
+   World Agent → Contract*: as `admin`, click **New version from current
+   config**. Then sign in as the second administrator (a private window works),
+   open the same tab, and on the draft click **Approve**, then **Promote to
+   active**. Runs made before the contract is active are recorded with an
+   undeclared outcome and do not count toward the baseline, so do this before
+   the first run.
+8. **Create an API key.** *AI Estate → Resource Groups → Hello World Agent →
+   API Keys → Create Key*, then copy the key from the dialog: it starts with
+   `sk_brutor_api_` and is shown once. Keys are not part of the contract (a
+   contract never names credentials), so creating one after the contract is
+   promoted is fine.
 
 ### About the AI System's lifecycle stage
 
