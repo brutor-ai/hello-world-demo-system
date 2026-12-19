@@ -58,23 +58,24 @@ Each step starts with where to go in the Admin Console's navigation.
    An AI System without an accountable owner and a stated purpose cannot leave
    the *proposed* stage, and both are the first facts the compliance
    frameworks ask for.
-7. **Choose how its liveness is watched.** *AI Estate → AI Systems → Hello
-   World Agent → Signals*: in **Liveness mode**, choose **Sporadic** if you run
-   the agent by hand: it never alerts on quiet, only on outright failures. If
-   you run it on a fixed interval, for example every 5 minutes, choose
-   **Scheduled** and set the window a little longer than the interval. The card
-   first shows the default for an agent, **Continuous**, and nothing is saved
-   until you choose a mode. The Lifecycle tab's **Set liveness** button only
-   opens this tab. Liveness is not part of the contract, so you can change it
-   at any time. The lifecycle gate asks for it, and it is what lets the
-   platform tell you when the agent stops.
-8. **Mint, approve and promote the contract.** *AI Estate → AI Systems → Hello
+7. **Mint, approve and promote the contract.** *AI Estate → AI Systems → Hello
    World Agent → Contract*: as `admin`, click **New version from current
    config**. Then sign in as the second administrator (a private window works),
    open the same tab, and on the draft click **Approve**, then **Promote to
    active**. Runs made before the contract is active are recorded with an
    undeclared outcome and do not count toward the baseline, so do this before
    the first run.
+8. **Choose how its liveness is watched.** *AI Estate → AI Systems → Hello
+   World Agent → Signals*: in **Liveness mode**, choose **Sporadic** if you run
+   the agent by hand: it never alerts on quiet, only on outright failures. If
+   you run it on a fixed interval, for example every 5 minutes, choose
+   **Scheduled** and set the window a little longer than the interval. The card
+   first shows the default for an agent, **Continuous**, and nothing is saved
+   until you choose a mode. The Lifecycle tab's **Set liveness** button only
+   opens this tab. Liveness is not part of the contract, so setting it after
+   the contract is promoted leaves the contract as it is, and you can change it
+   at any time. The lifecycle gate asks for it, and it is what lets the
+   platform tell you when the agent stops.
 9. **Create an API key.** *AI Estate → Resource Groups → Hello World Agent →
    API Keys → Create Key*, then copy the key from the dialog: it starts with
    `sk_brutor_api_` and is shown once. Keys are not part of the contract (a
